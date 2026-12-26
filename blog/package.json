@@ -1,0 +1,13 @@
+{
+  "name": "aerowebsites-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve --port=8080",
+    "deploy": "rm -rf _site && npm run build && rsync -avz --delete -e \"ssh -o BatchMode=yes\" _site/ hostinger-aero:domains/aerowebsites.com.br/public_html/blog/"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

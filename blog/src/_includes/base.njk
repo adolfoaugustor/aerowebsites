@@ -1,0 +1,83 @@
+{%- set canonicalUrl = page.url | url | absoluteUrl(site.url) -%}
+{%- set fullTitle = (title + " | " + site.blogTitle) if title else site.blogTitle -%}
+{%- set metaDescription = description or site.blogDescription -%}
+{%- set socialImagePath = shareImage or image -%}
+{%- set socialImage = (socialImagePath | url | absoluteUrl(site.url)) if socialImagePath else site.defaultImage -%}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ fullTitle | escape }}</title>
+  <meta name="description" content="{{ metaDescription | escape }}">
+  <link rel="canonical" href="{{ canonicalUrl }}">
+  <meta name="theme-color" content="#080C14">
+  {%- if noindex %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
+
+  <meta property="og:type" content="{{ 'article' if isPost else 'website' }}">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:url" content="{{ canonicalUrl }}">
+  <meta property="og:title" content="{{ (title or site.blogTitle) | escape }}">
+  <meta property="og:description" content="{{ metaDescription | escape }}">
+  <meta property="og:image" content="{{ socialImage }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="alternate" type="application/rss+xml" title="{{ site.blogTitle }}" href="{{ '/feed.xml' | url }}">
+  <link rel="icon" type="image/png" href="/img/aws.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/css/blog.css' | url }}?v=20261226">
+  {%- if isPost %}
+  <meta property="article:published_time" content="{{ page.date | dateIso }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ title | json | safe }},
+    "description": {{ description | json | safe }},
+    "image": {{ socialImage | json | safe }},
+    "datePublished": "{{ page.date | dateIso }}",
+    "dateModified": "{{ (updated or page.date) | dateIso }}",
+    "inLanguage": "pt-BR",
+    "mainEntityOfPage": {{ canonicalUrl | json | safe }},
+    "author": { "@type": "Organization", "name": {{ site.name | json | safe }}, "url": "{{ site.url }}/" },
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ site.name | json | safe }},
+      "url": "{{ site.url }}/",
+      "logo": { "@type": "ImageObject", "url": "{{ site.logo }}" }
+    }
+  }
+  </script>
+  {%- endif %}
+</head>
+<body>
+  <header class="blog-header">
+    <div class="blog-container blog-header-inner">
+      <a href="/" class="blog-logo">
+        <img src="/img/aws.png" alt="" width="32" height="32">
+        <span>Aero Websites</span>
+      </a>
+      <nav class="blog-nav">
+        <a href="/#solucoes">Sistemas</a>
+        <a href="{{ '/' | url }}">Blog</a>
+        <a href="https://wa.me/{{ site.whatsappNumber }}" target="_blank" rel="noopener" class="blog-nav-cta">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="blog-container">
+    {{ content | safe }}
+  </main>
+
+  <footer class="blog-footer">
+    <div class="blog-container">
+      <p>&copy; {{ buildYear }} {{ site.name }} · <a href="/">aerowebsites.com.br</a> · WhatsApp <a href="https://wa.me/{{ site.whatsappNumber }}" target="_blank" rel="noopener">{{ site.whatsappDisplay }}</a> · <a href="{{ '/feed.xml' | url }}">RSS</a></p>
+    </div>
+  </footer>
+</body>
+</html>

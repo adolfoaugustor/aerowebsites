@@ -1,0 +1,27 @@
+---
+layout: base.njk
+permalink: /
+---
+<section class="blog-intro">
+  <h1>{{ site.blogTitle }}</h1>
+  <p>{{ site.blogDescription }}</p>
+</section>
+
+{%- if collections.posts.length %}
+<ul class="post-list">
+  {%- for post in collections.posts %}
+  <li class="post-card">
+    <a href="{{ post.url | url }}">
+      <time datetime="{{ post.date | dateIso }}">{{ post.date | dateBr }}</time>
+      <h2>{{ post.data.title | escape }}</h2>
+      <p>{{ post.data.description | escape }}</p>
+      {%- if post.data.downloads and post.data.downloads.length %}
+      <span class="post-card-badge">Inclui PDF para download</span>
+      {%- endif %}
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p class="post-empty">Os primeiros artigos estão chegando. Enquanto isso, fale com a gente pelo <a href="https://wa.me/{{ site.whatsappNumber }}" target="_blank" rel="noopener">WhatsApp</a>.</p>
+{%- endif %}

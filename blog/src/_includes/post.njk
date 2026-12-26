@@ -1,0 +1,40 @@
+---
+layout: base.njk
+---
+<article class="post">
+  <p class="post-breadcrumb"><a href="{{ '/' | url }}">Blog</a></p>
+  <h1>{{ title | escape }}</h1>
+  <p class="post-meta">
+    <time datetime="{{ page.date | dateIso }}">{{ page.date | dateBr }}</time>
+    {%- if draft %} · <strong class="post-draft">RASCUNHO (não é publicado)</strong>{% endif %}
+  </p>
+  {%- if image %}
+  <img class="post-cover" src="{{ image | url }}" alt="{{ (imageAlt or title) | escape }}" loading="eager">
+  {%- endif %}
+
+  <div class="post-content">
+    {{ content | safe }}
+  </div>
+
+  {%- if downloads and downloads.length %}
+  <section class="post-downloads">
+    <h2>Material para download</h2>
+    <ul>
+      {%- for download in downloads %}
+      <li>
+        <a href="{{ ('/downloads/' + download.file) | url }}" download>
+          <span class="download-icon" aria-hidden="true">PDF</span>
+          <span>{{ download.label | escape }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  <aside class="post-cta">
+    <h2>Quer isso funcionando no seu negócio?</h2>
+    <p>A Aero Websites monta agendamento online, painel de senhas e cardápio digital com pedidos no WhatsApp.</p>
+    <a class="btn-whatsapp" href="https://wa.me/{{ site.whatsappNumber }}?text={{ ('Olá Aero Websites! Li o post \"' + title + '\" e quero saber mais.') | urlencode }}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </aside>
+</article>

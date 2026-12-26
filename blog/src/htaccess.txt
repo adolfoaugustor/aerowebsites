@@ -1,0 +1,3 @@
+# Desliga o fallback do site principal (que devolve index.html com 200) dentro de /blog
+RewriteEngine On
+ErrorDocument 404 /blog/404.html

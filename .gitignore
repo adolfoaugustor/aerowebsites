@@ -23,3 +23,8 @@ Thumbs.db
 
 # Claude local settings
 .claude/settings.local.json
+
+# Blog (Eleventy): manifesto versionado, build não
+!blog/package.json
+!blog/package-lock.json
+blog/_site/
