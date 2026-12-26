@@ -84,7 +84,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const previewDiscount = document.getElementById('preview-discount-text');
   const previewPatrocinioNote = document.getElementById('preview-patrocinio-note');
   const previewLinkText = document.getElementById('preview-link-text');
-  const btnSimulate = document.getElementById('btn-simulate-post');
 
   function updatePreview() {
     if (!simProduct || !previewTitle) return;
@@ -149,17 +148,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Simular clique do link do canal
-  if (btnSimulate) {
-    btnSimulate.addEventListener('click', (e) => {
-      const href = btnSimulate.getAttribute('href');
-      if (href === '#' || !href) {
-        e.preventDefault();
-        alert('Este botão é um link de acesso direto ao seu canal/grupo do WhatsApp ou Telegram. Você poderá configurar a URL correta diretamente no arquivo index.html substituindo o href do botão pelo link definitivo.');
-      }
-    });
-  }
-
   // ==========================================
   // 5. Integração com WhatsApp (Formulário)
   // ==========================================
@@ -175,16 +163,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const systemText = system.options[system.selectedIndex].text;
       const message = document.getElementById('client-message').value.trim();
 
-      // Número da Aero Websites configurado conforme solicitação
-      const whatsappNumber = '5585997072316';
+      const whatsappNumber = '558531790909';
 
-      // Formatar mensagem para envio no WhatsApp
       const intro = `Olá Aero Websites! Gostaria de fazer uma solicitação de contato.`;
-      const details = `\n\n*Dados de Contato:*\n- Nome: ${name}\n- E-mail: ${email}\n- WhatsApp: ${phone}\n- Sistema de Interesse: ${systemText}`;
+      const emailLine = email ? `\n- E-mail: ${email}` : '';
+      const details = `\n\n*Dados de Contato:*\n- Nome: ${name}${emailLine}\n- WhatsApp: ${phone}\n- Sistema de Interesse: ${systemText}`;
       const msgContent = message ? `\n\n*Mensagem:*\n${message}` : '';
       
       const fullText = encodeURIComponent(intro + details + msgContent);
-      const whatsappUrl = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${fullText}`;
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${fullText}`;
 
       // Redireciona o usuário para o WhatsApp em uma nova aba
       window.open(whatsappUrl, '_blank');

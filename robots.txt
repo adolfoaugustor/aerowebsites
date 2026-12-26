@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aerowebsites.com.br/sitemap.xml
+Sitemap: https://aerowebsites.com.br/blog/sitemap.xml
